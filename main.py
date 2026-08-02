@@ -1,5 +1,21 @@
-from core.llm import llm
+from langchain_core.messages import HumanMessage
 
-response = llm.invoke("Hello, how are you?")
+from graph import graph
+from core.state import AgentState
 
-print(response.content)
+question = input("Ask: ")
+
+state: AgentState = {
+    "messages": [
+        HumanMessage(content=question)
+    ]
+}
+
+result = graph.invoke(state)
+
+print("\n========== FINAL ==========\n")
+
+for message in result["messages"]:
+    print(type(message).__name__)
+    print(message)
+    print("-" * 80)
